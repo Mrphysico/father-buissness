@@ -344,7 +344,7 @@
             <div>
               <h2 style="font-family: var(--font-heading); font-size: 1.5rem;">Edit Starting Prices</h2>
               <p style="font-size: 0.88rem; color: var(--text-secondary);">
-                Adjust the base starting rates for blouses, dresses, kurtis, and gowns.
+                Adjust the base starting rates for normal &amp; fancy blouses, embroidery work, handwork, kurtis, fancy kurtis, and Punjabi suits.
               </p>
             </div>
             <button type="button" class="btn btn-teal" id="btnSavePrices">
@@ -432,27 +432,30 @@
         <div class="form-grid form-grid-2col" style="margin-bottom: 1rem;">
           <div class="form-group">
             <label for="designTitleEn" class="form-label">Design Title (English) *</label>
-            <input type="text" id="designTitleEn" class="form-control" placeholder="e.g. Royal Silk Blouse" required>
+            <input type="text" id="designTitleEn" class="form-control" placeholder="e.g. Designer Cut Fancy Blouse" required>
           </div>
 
           <div class="form-group">
             <label for="designTitleGu" class="form-label">Design Title (Gujarati)</label>
-            <input type="text" id="designTitleGu" class="form-control" placeholder="દા.ત. રોયલ સિલ્ક બ્લાઉઝ">
+            <input type="text" id="designTitleGu" class="form-control" placeholder="દા.ત. ડિઝાઇનર કટ ફેન્સી બ્લાઉઝ">
           </div>
 
           <div class="form-group">
             <label for="designCategory" class="form-label">Category *</label>
             <select id="designCategory" class="form-control" required>
-              <option value="blouses">Blouse</option>
-              <option value="dresses">Dress / Anarkali</option>
-              <option value="kurtis">Kurti</option>
-              <option value="gowns">Gown</option>
+              <option value="normal-blouse">Normal Blouse (સાદું બ્લાઉઝ)</option>
+              <option value="fancy-blouse">Fancy Blouse (ફેન્સી બ્લાઉઝ)</option>
+              <option value="embroidery">Embroidery Work (એમ્બ્રોઇડરી વર્ક)</option>
+              <option value="handwork">Handwork (હાથ વર્ક / હેન્ડવર્ક)</option>
+              <option value="kurtis">Kurtis (કુર્તી)</option>
+              <option value="fancy-kurtis">Fancy Kurtis (ફેન્સી કુર્તી)</option>
+              <option value="punjabi-suits">Punjabi Suits (પંજાબી સૂટ)</option>
             </select>
           </div>
 
           <div class="form-group">
             <label for="designPriceTag" class="form-label">Price Estimate Badge</label>
-            <input type="text" id="designPriceTag" class="form-control" placeholder="e.g. ₹1,200+">
+            <input type="text" id="designPriceTag" class="form-control" placeholder="e.g. ₹850+ or Ask for price">
           </div>
 
           <div class="form-group full-width">
@@ -472,9 +475,9 @@
               Photos are automatically resized and compressed to Web-friendly format so they load fast and save smoothly.
             </p>
             <div class="image-preview-box">
-              <img id="designPreviewImg" src="images/placeholders/blouse-paithani.svg" alt="Preview">
+              <img id="designPreviewImg" src="images/placeholders/normal-blouse.svg" alt="Preview">
             </div>
-            <input type="hidden" id="designImageSrc" value="images/placeholders/blouse-paithani.svg">
+            <input type="hidden" id="designImageSrc" value="images/placeholders/normal-blouse.svg">
           </div>
         </div>
 
@@ -586,6 +589,16 @@
         });
       });
 
+      const CATEGORY_LABELS = {
+        "normal-blouse": "Normal Blouse",
+        "fancy-blouse": "Fancy Blouse",
+        "embroidery": "Embroidery Work",
+        "handwork": "Handwork",
+        "kurtis": "Kurtis",
+        "fancy-kurtis": "Fancy Kurtis",
+        "punjabi-suits": "Punjabi Suits"
+      };
+
       // Render Admin Designs List
       function renderAdminDesigns() {
         designCountBadge.textContent = currentDesigns.length;
@@ -604,10 +617,10 @@
               <small style="color: var(--text-muted);">${d.titleGu || "—"}</small>
             </td>
             <td>
-              <span class="design-category-tag" style="position: static; display: inline-block;">${d.category}</span>
+              <span class="design-category-tag" style="position: static; display: inline-block;">${CATEGORY_LABELS[d.category] || d.category}</span>
             </td>
             <td>
-              <span style="font-weight: 700; color: var(--color-teal);">${d.priceEstimate || "Bespoke"}</span>
+              <span style="font-weight: 700; color: var(--color-teal);">${d.priceEstimate || "Ask for price"}</span>
             </td>
             <td>
               <div style="display: flex; gap: 0.5rem;">
@@ -729,10 +742,19 @@
         modalHeading.textContent = "Add New Design";
         editDesignId.value = "";
         designForm.reset();
-        designPreviewImg.src = "images/placeholders/blouse-paithani.svg";
-        designImageSrc.value = "images/placeholders/blouse-paithani.svg";
+        const defaultPlaceholder = `images/placeholders/${designCategory.value || "normal-blouse"}.svg`;
+        designPreviewImg.src = defaultPlaceholder;
+        designImageSrc.value = defaultPlaceholder;
         designModal.classList.add("open");
       }
+
+      designCategory.addEventListener("change", () => {
+        if (!editDesignId.value && designImageSrc.value.startsWith("images/placeholders/")) {
+          const matchedPlaceholder = `images/placeholders/${designCategory.value}.svg`;
+          designPreviewImg.src = matchedPlaceholder;
+          designImageSrc.value = matchedPlaceholder;
+        }
+      });
 
       function openEditDesignModal(idx) {
         const item = currentDesigns[idx];
@@ -764,12 +786,14 @@
         e.preventDefault();
 
         const id = editDesignId.value || `des-${Date.now()}`;
+        const priceVal = designPriceTag.value.trim() || "Ask for price";
         const newDesign = {
           id: id,
           title: designTitleEn.value.trim(),
           titleGu: designTitleGu.value.trim() || designTitleEn.value.trim(),
           category: designCategory.value,
-          priceEstimate: designPriceTag.value.trim() || "Bespoke",
+          priceEstimate: priceVal,
+          priceEstimateGu: priceVal === "Ask for price" ? "ભાવ માટે પૂછો" : priceVal,
           image: designImageSrc.value,
           description: designDescEn.value.trim(),
           descriptionGu: designDescGu.value.trim() || designDescEn.value.trim()

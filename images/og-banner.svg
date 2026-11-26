@@ -52,20 +52,20 @@
     </text>
 
     <!-- Offerings List -->
-    <text x="0" y="295" fill="#FFFFFF" fill-opacity="0.9" font-family="'Poppins', sans-serif" font-size="22" font-weight="400">
-      Blouses • Anarkalis • Festive Dresses • Kurtis • Bridal Gowns
+    <text x="0" y="295" fill="#FFFFFF" fill-opacity="0.9" font-family="'Poppins', sans-serif" font-size="21" font-weight="400">
+      Blouses • Embroidery Work • Handwork • Kurtis • Punjabi Suits
     </text>
     <text x="0" y="330" fill="#FFE082" font-family="'Poppins', sans-serif" font-size="20" font-weight="400">
-      One experienced master tailor • Custom body fitting • No two pieces same
+      Kandivali West, Mumbai • Custom body fitting • 25+ years craft
     </text>
 
     <!-- CTA & Phone Badge -->
     <g transform="translate(0, 375)">
-      <rect x="0" y="0" width="380" height="64" rx="32" fill="#00897B" stroke="#80CBC4" stroke-width="2"/>
+      <rect x="0" y="0" width="430" height="64" rx="32" fill="#00897B" stroke="#80CBC4" stroke-width="2"/>
       <circle cx="36" cy="32" r="18" fill="#25D366"/>
       <path d="M 31 25 L 41 25 Q 43 25, 43 27 L 43 37 Q 43 39, 41 39 L 31 39 Q 29 39, 29 37 L 29 27 Q 29 25, 31 25 Z" fill="#FFFFFF" fill-opacity="0.3"/>
-      <text x="70" y="39" fill="#FFFFFF" font-family="'Poppins', sans-serif" font-weight="700" font-size="22">
-        WhatsApp: +91 98209 21522
+      <text x="68" y="39" fill="#FFFFFF" font-family="'Poppins', sans-serif" font-weight="700" font-size="21">
+        +91 98209 21522 • +91 79773 08174
       </text>
     </g>
   </g>

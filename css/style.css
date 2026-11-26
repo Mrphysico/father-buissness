@@ -675,6 +675,28 @@ main {
   line-height: 1.35;
 }
 
+.hero-rating {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: -0.55rem 0 1.15rem;
+  color: #FFFFFF;
+  font-size: clamp(0.78rem, 2.6vw, 0.92rem);
+  line-height: 1.4;
+}
+
+.hero-rating-stars {
+  color: #FFD54F;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 4px rgba(90, 50, 0, 0.25);
+}
+
+.hero-rating strong {
+  color: #FFFFFF;
+  font-size: 1.05em;
+}
+
 .hero-title {
   font-family: var(--font-heading);
   font-size: clamp(1.85rem, 6.5vw, 3.8rem);
@@ -1950,13 +1972,21 @@ main {
   box-shadow: var(--shadow-sm);
   background-color: var(--bg-surface);
   min-height: 380px;
+  display: flex;
+  flex-direction: column;
 }
 
 .contact-map-iframe {
   width: 100%;
-  height: 100%;
-  min-height: 380px;
+  flex: 1;
+  min-height: 320px;
   border: 0;
+}
+
+.contact-map-actions {
+  padding: 0.9rem 1rem;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
 }
 
 /* --------------------------------------------------------------------------

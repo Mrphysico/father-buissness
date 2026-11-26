@@ -46,7 +46,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const guideTabs = document.querySelectorAll(".guide-tab-btn");
   const guideTabContents = document.querySelectorAll(".guide-tab-content");
   const sendBlouseMeasureBtn = document.getElementById("sendBlouseMeasureBtn");
-  const sendDressMeasureBtn = document.getElementById("sendDressMeasureBtn");
+  const sendKurtiSuitMeasureBtn = document.getElementById("sendKurtiSuitMeasureBtn");
+
+  const contactAddressVal = document.getElementById("contactAddressVal");
+  const contactHoursVal = document.getElementById("contactHoursVal");
+  const contactPhone1Link = document.getElementById("contactPhone1Link");
+  const contactPhone2Link = document.getElementById("contactPhone2Link");
+  const contactCallBtn1 = document.getElementById("contactCallBtn1");
+  const contactCallBtn2 = document.getElementById("contactCallBtn2");
+  const contactWhatsAppBtn = document.getElementById("contactWhatsAppBtn");
+  const contactDirectionsBtn = document.getElementById("contactDirectionsBtn");
+  const footerPhone1Link = document.getElementById("footerPhone1Link");
+  const footerPhone2Link = document.getElementById("footerPhone2Link");
+  const footerHoursText = document.getElementById("footerHoursText");
+  const floatingWhatsAppBtn = document.getElementById("floatingWhatsAppBtn");
 
   const orderForm = document.getElementById("orderForm");
   const bookingForm = document.getElementById("bookingForm");
@@ -139,6 +152,52 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    // Update business details from CONFIG (address, phones, hours, links)
+    if (contactAddressVal) {
+      contactAddressVal.textContent = lang === "gu" ? CONFIG.ADDRESS_GUJARATI : CONFIG.ADDRESS_DISPLAY;
+    }
+    if (contactHoursVal) {
+      contactHoursVal.innerHTML = lang === "gu"
+        ? `સોમવાર થી શનિવાર: સવારે ૧૦:૦૦ – રાત્રે ૮:૦૦<br><span style="color: #E53935; font-size: 0.88rem; font-weight: 500;">(રવિવારે રજા)</span>`
+        : `Monday to Saturday: 10:00 AM – 8:00 PM<br><span style="color: #E53935; font-size: 0.88rem; font-weight: 500;">(Sunday Closed)</span>`;
+    }
+    if (footerHoursText) {
+      footerHoursText.innerHTML = lang === "gu"
+        ? `<strong>સોમવાર – શનિવાર:</strong><br>સવારે ૧૦:૦૦ – રાત્રે ૮:૦૦<br><br><strong>રવિવાર:</strong><br><span style="color: #FF8A80;">રજા (દુકાન બંધ રહેશે)</span>`
+        : `<strong>Monday – Saturday:</strong><br>10:00 AM – 8:00 PM<br><br><strong>Sunday:</strong><br><span style="color: #FF8A80;">Closed (Day for family & rest)</span>`;
+    }
+    if (contactPhone1Link) {
+      contactPhone1Link.href = `tel:+${CONFIG.PHONE_NUMBER}`;
+      contactPhone1Link.textContent = CONFIG.PHONE_DISPLAY;
+    }
+    if (contactPhone2Link) {
+      contactPhone2Link.href = `tel:+${CONFIG.PHONE_NUMBER_2}`;
+      contactPhone2Link.textContent = CONFIG.PHONE_DISPLAY_2;
+    }
+    if (contactCallBtn1) {
+      contactCallBtn1.href = `tel:+${CONFIG.PHONE_NUMBER}`;
+    }
+    if (contactCallBtn2) {
+      contactCallBtn2.href = `tel:+${CONFIG.PHONE_NUMBER_2}`;
+    }
+    if (contactWhatsAppBtn) {
+      contactWhatsAppBtn.href = `https://wa.me/${CONFIG.PHONE_NUMBER}?text=${encodeURIComponent("Hello Ambica Ladies Tailor! I would like to enquire about stitching.")}`;
+    }
+    if (contactDirectionsBtn && CONFIG.MAPS_DIRECTIONS_URL) {
+      contactDirectionsBtn.href = CONFIG.MAPS_DIRECTIONS_URL;
+    }
+    if (footerPhone1Link) {
+      footerPhone1Link.href = `tel:+${CONFIG.PHONE_NUMBER}`;
+      footerPhone1Link.textContent = CONFIG.PHONE_DISPLAY;
+    }
+    if (footerPhone2Link) {
+      footerPhone2Link.href = `tel:+${CONFIG.PHONE_NUMBER_2}`;
+      footerPhone2Link.textContent = CONFIG.PHONE_DISPLAY_2;
+    }
+    if (floatingWhatsAppBtn) {
+      floatingWhatsAppBtn.href = `https://wa.me/${CONFIG.PHONE_NUMBER}?text=${encodeURIComponent("Hello Ambica Ladies Tailor! I would like to enquire about stitching an outfit.")}`;
+    }
+
     // Refresh dynamic sections
     renderDesigns();
     renderPrices();
@@ -191,12 +250,24 @@ document.addEventListener("DOMContentLoaded", () => {
   function getCategoryName(categoryKey) {
     const t = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
     switch (categoryKey) {
-      case "blouses": return t.filterBlouses;
-      case "dresses": return t.filterDresses;
+      case "normal-blouse": return t.filterNormalBlouse;
+      case "fancy-blouse": return t.filterFancyBlouse;
+      case "embroidery": return t.filterEmbroidery;
+      case "handwork": return t.filterHandwork;
       case "kurtis": return t.filterKurtis;
-      case "gowns": return t.filterGowns;
+      case "fancy-kurtis": return t.filterFancyKurtis;
+      case "punjabi-suits": return t.filterPunjabiSuits;
       default: return categoryKey;
     }
+  }
+
+  function getDesignPriceLabel(item) {
+    if (state.lang === "gu") {
+      if (!item.priceEstimate || item.priceEstimate === "Ask for price") {
+        return item.priceEstimateGu || "ભાવ માટે પૂછો";
+      }
+    }
+    return item.priceEstimate || "Ask for price";
   }
 
   function renderDesigns() {
@@ -222,13 +293,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const title = (state.lang === "gu" && item.titleGu) ? item.titleGu : item.title;
       const desc = (state.lang === "gu" && item.descriptionGu) ? item.descriptionGu : item.description;
       const categoryLabel = getCategoryName(item.category);
+      const priceLabel = getDesignPriceLabel(item);
 
       return `
         <article class="design-card" data-index="${index}" tabindex="0" aria-label="${title}">
           <div class="design-image-wrap">
             <img src="${item.image}" alt="${title}" class="design-img" loading="lazy">
             <span class="design-category-tag">${categoryLabel}</span>
-            <span class="design-price-tag">${item.priceEstimate || "Bespoke"}</span>
+            <span class="design-price-tag">${priceLabel}</span>
           </div>
           <div class="design-info">
             <h3 class="design-title">${title}</h3>
@@ -310,13 +382,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const title = (state.lang === "gu" && item.titleGu) ? item.titleGu : item.title;
     const desc = (state.lang === "gu" && item.descriptionGu) ? item.descriptionGu : item.description;
+    const priceLabel = getDesignPriceLabel(item);
     const t = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
 
     lightboxImg.src = item.image;
     lightboxImg.alt = title;
     lightboxTitle.textContent = title;
     lightboxCategory.textContent = getCategoryName(item.category);
-    lightboxPrice.textContent = item.priceEstimate || "Bespoke";
+    lightboxPrice.textContent = priceLabel;
     lightboxDesc.textContent = desc;
 
     if (lightboxOrderBtn) {
@@ -328,9 +401,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (lightboxEnquireBtn) {
-      lightboxEnquireBtn.textContent = t.btnEnquire;
+      const enquireTextEl = lightboxEnquireBtn.querySelector("[data-i18n]");
+      if (enquireTextEl) {
+        enquireTextEl.textContent = t.btnEnquire;
+      } else {
+        lightboxEnquireBtn.textContent = t.btnEnquire;
+      }
       lightboxEnquireBtn.onclick = () => {
-        const msg = `Hello Ambica Tailor! I am interested in this design: *${title}* (${item.priceEstimate || ""}). Could you please share more details?`;
+        const msg = `Hello ${CONFIG.BUSINESS_NAME}! I am interested in this design: *${title}* (${priceLabel}). Could you please share more details?`;
         window.open(`https://wa.me/${CONFIG.PHONE_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
       };
     }
@@ -395,12 +473,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const nameInput = document.getElementById("orderName");
 
     if (itemSelect) {
-      // Map category to select value
-      if (category === "blouses") itemSelect.value = "Blouse (Simple / Designer / Bridal)";
-      else if (category === "dresses") itemSelect.value = "Dress / Anarkali / Suit";
-      else if (category === "kurtis") itemSelect.value = "Kurti / Tunics";
-      else if (category === "gowns") itemSelect.value = "Gown / Indo-Western";
-      else itemSelect.value = "Other / Multiple items";
+      // Map category key to order form select value
+      const categoryToOrderValue = {
+        "normal-blouse": "Normal Blouse",
+        "fancy-blouse": "Fancy Blouse",
+        "embroidery": "Embroidery Work",
+        "handwork": "Handwork",
+        "kurtis": "Kurtis",
+        "fancy-kurtis": "Fancy Kurtis",
+        "punjabi-suits": "Punjabi Suits"
+      };
+      itemSelect.value = categoryToOrderValue[category] || "Other / Multiple items";
     }
 
     if (notesInput) {
@@ -442,7 +525,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="price-item-details">${details}</div>
           </td>
           <td>
-            <button type="button" class="btn btn-magenta" style="padding: 0.45rem 1rem; font-size: 0.85rem;" data-book-price="${name}">
+            <button type="button" class="btn btn-magenta" style="padding: 0.45rem 1rem; font-size: 0.85rem;" data-book-price="${name}" data-price-item="${item.name}">
               ${t.btnBookThisPrice}
             </button>
           </td>
@@ -453,12 +536,18 @@ document.addEventListener("DOMContentLoaded", () => {
     pricesTableBody.querySelectorAll("[data-book-price]").forEach(btn => {
       btn.addEventListener("click", () => {
         const itemType = btn.getAttribute("data-book-price");
+        const itemKey = btn.getAttribute("data-price-item");
         const orderSection = document.getElementById("order");
+        const itemSelect = document.getElementById("orderItemType");
         const notesInput = document.getElementById("orderNotes");
         const nameInput = document.getElementById("orderName");
 
+        if (itemSelect && itemKey) {
+          const hasOption = Array.from(itemSelect.options).some(opt => opt.value === itemKey);
+          if (hasOption) itemSelect.value = itemKey;
+        }
         if (notesInput) {
-          notesInput.value = `Selected Price Category: ${itemType}`;
+          notesInput.value = `Selected Category: ${itemType}`;
         }
         if (orderSection) {
           orderSection.scrollIntoView({ behavior: "smooth" });
@@ -522,11 +611,11 @@ _Sent from Ambica Tailor Measurement Guide_`;
     });
   }
 
-  // Format & send dress/kurti measurements to WhatsApp
-  if (sendDressMeasureBtn) {
-    sendDressMeasureBtn.addEventListener("click", () => {
+  // Format & send kurti / Punjabi suit measurements to WhatsApp
+  if (sendKurtiSuitMeasureBtn) {
+    sendKurtiSuitMeasureBtn.addEventListener("click", () => {
       const name = document.getElementById("md_name")?.value.trim() || "Customer";
-      const garment = document.getElementById("md_garment")?.value || "Dress / Kurti";
+      const garment = document.getElementById("md_garment")?.value || "Kurtis / Punjabi Suits";
       const bust = document.getElementById("md_bust")?.value.trim() || "-";
       const waist = document.getElementById("md_waist")?.value.trim() || "-";
       const hip = document.getElementById("md_hip")?.value.trim() || "-";
@@ -537,10 +626,10 @@ _Sent from Ambica Tailor Measurement Guide_`;
       const unit = document.getElementById("md_unit")?.value || "inches";
 
       const message = 
-`*Ambica Ladies Tailor - Dress / Kurti Measurement Submission*
+`*Ambica Ladies Tailor - Kurti / Punjabi Suit Measurement Submission*
 ----------------------------------------
 👤 *Customer Name:* ${name}
-👗 *Garment Type:* ${garment}
+👗 *Category:* ${garment}
 📏 *Measurement Unit:* ${unit}
 
 • *Bust / Chest:* ${bust} ${unit}
@@ -761,12 +850,14 @@ _Please confirm my fitting reservation. Thank you!_`;
       const author = (state.lang === "gu" && rev.nameGu) ? rev.nameGu : rev.name;
       const outfit = (state.lang === "gu" && rev.outfitGu) ? rev.outfitGu : rev.outfit;
       const comment = (state.lang === "gu" && rev.commentGu) ? rev.commentGu : rev.comment;
+      const rating = Math.max(0, Math.min(5, Number(rev.rating) || 0));
+      const stars = "★★★★★".slice(0, rating) + "☆☆☆☆☆".slice(rating);
 
       return `
         <div class="review-slide">
           <div class="review-card">
             <div class="review-quote-mark">“</div>
-            <div class="review-stars">★★★★★</div>
+            <div class="review-stars" aria-label="${rating} out of 5 stars">${stars}</div>
             <p class="review-text">"${comment}"</p>
             <h4 class="review-author">${author}</h4>
             <p class="review-outfit">${outfit}</p>

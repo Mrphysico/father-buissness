@@ -7,9 +7,9 @@
   </defs>
   <rect width="500" height="440" rx="16" fill="url(#bgD)"/>
 
-  <!-- Silhouette of Dress / Kurti -->
+  <!-- Silhouette of Kurti / Punjabi Suit -->
   <g transform="translate(130, 45)">
-    <!-- Dress outline -->
+    <!-- Kurti / Kameez outline -->
     <path d="M 45 40 L 75 25 Q 120 70 165 25 L 195 40 L 225 110 L 195 115 L 180 80 L 175 140 L 165 190 L 180 230 L 235 320 Q 120 335 5 320 L 60 230 L 75 190 L 65 140 L 60 80 L 45 115 L 15 110 Z" fill="#E0F7FA" stroke="#00897B" stroke-width="2.5"/>
 
     <!-- Measure 1: Shoulder -->
@@ -46,7 +46,7 @@
   <!-- Legend Bottom -->
   <g transform="translate(40, 375)">
     <rect x="0" y="0" width="420" height="50" rx="10" fill="#FFFFFF" stroke="#B2DFDB" stroke-width="1"/>
-    <text x="15" y="20" fill="#00695C" font-family="'Poppins', sans-serif" font-size="11" font-weight="600">Dress / Kurti / Gown Measurement Points:</text>
+    <text x="15" y="20" fill="#00695C" font-family="'Poppins', sans-serif" font-size="11" font-weight="600">Kurti &amp; Punjabi Suit Measurement Points:</text>
     <text x="15" y="38" fill="#555555" font-family="'Poppins', sans-serif" font-size="10">① Shoulder • ② Bust • ③ Natural Waist • ④ Hip / Seat • ⑤ Full Length</text>
   </g>
 </svg>
