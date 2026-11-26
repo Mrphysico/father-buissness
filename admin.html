@@ -137,6 +137,40 @@
 
     .admin-table-wrap {
       overflow-x: auto;
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 560px;
+    }
+
+    .admin-table th {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 1rem 1.15rem;
+      border-bottom: 2px solid var(--border-color);
+      font-size: 0.92rem;
+    }
+
+    .admin-table td {
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    .admin-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .admin-table tr:hover td {
+      background-color: var(--bg-surface-elevated);
     }
 
     .admin-thumb {
@@ -268,7 +302,7 @@
       <div class="auth-icon">🔒</div>
       <h1 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 0.5rem;">Tailor Admin Portal</h1>
       <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
-        Enter the secret password to update designs, manage starting prices, and export backups.
+        Enter the secret password to update designs and export backups.
       </p>
 
       <form id="authForm">
@@ -295,9 +329,6 @@
         <button type="button" class="admin-tab-btn active" data-tab="tabDesigns">
           👗 Designs Catalog (<span id="designCountBadge">0</span>)
         </button>
-        <button type="button" class="admin-tab-btn" data-tab="tabPrices">
-          💰 Price List Settings
-        </button>
         <button type="button" class="admin-tab-btn" data-tab="tabBackup">
           💾 Backup &amp; Sync (Export / Import)
         </button>
@@ -319,13 +350,12 @@
           </div>
 
           <div class="admin-table-wrap">
-            <table class="prices-table">
+            <table class="admin-table">
               <thead>
                 <tr>
                   <th>Photo</th>
                   <th>Title (English &amp; Gujarati)</th>
                   <th>Category</th>
-                  <th>Price Tag</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -337,39 +367,7 @@
         </div>
       </div>
 
-      <!-- Tab 2: Prices Management -->
-      <div class="admin-panel" id="tabPrices">
-        <div class="admin-card">
-          <div class="admin-card-header">
-            <div>
-              <h2 style="font-family: var(--font-heading); font-size: 1.5rem;">Edit Starting Prices</h2>
-              <p style="font-size: 0.88rem; color: var(--text-secondary);">
-                Adjust the base starting rates for normal &amp; fancy blouses, embroidery work, handwork, kurtis, fancy kurtis, and Punjabi suits.
-              </p>
-            </div>
-            <button type="button" class="btn btn-teal" id="btnSavePrices">
-              💾 Save All Prices
-            </button>
-          </div>
-
-          <div class="admin-table-wrap">
-            <table class="prices-table">
-              <thead>
-                <tr>
-                  <th style="width: 25%;">Garment Name</th>
-                  <th style="width: 20%;">Starting Price (₹)</th>
-                  <th style="width: 55%;">Included Highlights &amp; Specifications</th>
-                </tr>
-              </thead>
-              <tbody id="adminPricesTableBody">
-                <!-- Populated via admin JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 3: Backup & Sync -->
+      <!-- Tab 2: Backup & Sync -->
       <div class="admin-panel" id="tabBackup">
         <div class="admin-card">
           <h2 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.5rem;">Data Backup &amp; Device Transfer</h2>
@@ -382,7 +380,7 @@
             <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; background-color: var(--bg-surface-elevated);">
               <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">📥 Export Backup</h3>
               <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
-                Download all your custom designs and prices into a lightweight <code>.json</code> file.
+                Download all your custom designs into a lightweight <code>.json</code> file.
               </p>
               <button type="button" class="btn btn-teal" id="btnExportJson">
                 Export to JSON File
@@ -405,7 +403,7 @@
             <div style="border: 1px solid rgba(229, 57, 53, 0.3); border-radius: var(--radius-md); padding: 1.5rem; background-color: var(--bg-surface-elevated);">
               <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem; color: #D32F2F;">⚠️ Factory Reset</h3>
               <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
-                Reset all designs and prices back to original starter samples.
+                Reset all designs back to the original sample catalog.
               </p>
               <button type="button" class="btn btn-delete" id="btnResetDefaults">
                 Reset to Original Defaults
@@ -440,7 +438,7 @@
             <input type="text" id="designTitleGu" class="form-control" placeholder="દા.ત. ડિઝાઇનર કટ ફેન્સી બ્લાઉઝ">
           </div>
 
-          <div class="form-group">
+          <div class="form-group full-width">
             <label for="designCategory" class="form-label">Category *</label>
             <select id="designCategory" class="form-control" required>
               <option value="normal-blouse">Normal Blouse (સાદું બ્લાઉઝ)</option>
@@ -451,11 +449,6 @@
               <option value="fancy-kurtis">Fancy Kurtis (ફેન્સી કુર્તી)</option>
               <option value="punjabi-suits">Punjabi Suits (પંજાબી સૂટ)</option>
             </select>
-          </div>
-
-          <div class="form-group">
-            <label for="designPriceTag" class="form-label">Price Estimate Badge</label>
-            <input type="text" id="designPriceTag" class="form-control" placeholder="e.g. ₹850+ or Ask for price">
           </div>
 
           <div class="form-group full-width">
@@ -497,7 +490,6 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       let currentDesigns = getStoredDesigns();
-      let currentPrices = getStoredPrices();
 
       const authGate = document.getElementById("authGate");
       const authForm = document.getElementById("authForm");
@@ -507,7 +499,6 @@
       const adminLogoutBtn = document.getElementById("adminLogoutBtn");
 
       const adminDesignsTableBody = document.getElementById("adminDesignsTableBody");
-      const adminPricesTableBody = document.getElementById("adminPricesTableBody");
       const designCountBadge = document.getElementById("designCountBadge");
 
       const designModal = document.getElementById("designModal");
@@ -521,14 +512,12 @@
       const designTitleEn = document.getElementById("designTitleEn");
       const designTitleGu = document.getElementById("designTitleGu");
       const designCategory = document.getElementById("designCategory");
-      const designPriceTag = document.getElementById("designPriceTag");
       const designDescEn = document.getElementById("designDescEn");
       const designDescGu = document.getElementById("designDescGu");
       const designPhotoFile = document.getElementById("designPhotoFile");
       const designPreviewImg = document.getElementById("designPreviewImg");
       const designImageSrc = document.getElementById("designImageSrc");
 
-      const btnSavePrices = document.getElementById("btnSavePrices");
       const btnExportJson = document.getElementById("btnExportJson");
       const btnTriggerImport = document.getElementById("btnTriggerImport");
       const importFileInput = document.getElementById("importFileInput");
@@ -563,7 +552,6 @@
           adminLogoutBtn.style.display = "inline-flex";
           authErrorMsg.classList.remove("visible");
           renderAdminDesigns();
-          renderAdminPrices();
           showToast("Welcome to Tailor Admin Panel!");
         } else {
           authErrorMsg.classList.add("visible");
@@ -603,7 +591,7 @@
       function renderAdminDesigns() {
         designCountBadge.textContent = currentDesigns.length;
         if (currentDesigns.length === 0) {
-          adminDesignsTableBody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 2rem;">No designs in catalog. Click "+ Add New Design" to create one.</td></tr>`;
+          adminDesignsTableBody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 2rem;">No designs in catalog. Click "+ Add New Design" to create one.</td></tr>`;
           return;
         }
 
@@ -618,9 +606,6 @@
             </td>
             <td>
               <span class="design-category-tag" style="position: static; display: inline-block;">${CATEGORY_LABELS[d.category] || d.category}</span>
-            </td>
-            <td>
-              <span style="font-weight: 700; color: var(--color-teal);">${d.priceEstimate || "Ask for price"}</span>
             </td>
             <td>
               <div style="display: flex; gap: 0.5rem;">
@@ -655,44 +640,6 @@
           });
         });
       }
-
-      // Render Admin Prices List
-      function renderAdminPrices() {
-        adminPricesTableBody.innerHTML = currentPrices.map((p, idx) => `
-          <tr>
-            <td>
-              <strong>${p.name}</strong><br>
-              <small style="color: var(--text-muted);">${p.nameGu || ""}</small>
-            </td>
-            <td>
-              <div style="display: flex; align-items: center; gap: 0.35rem;">
-                <span>₹</span>
-                <input type="number" step="50" class="form-control" style="width: 110px; padding: 0.4rem 0.6rem;" data-price-idx="${idx}" value="${p.price}">
-              </div>
-            </td>
-            <td>
-              <input type="text" class="form-control" style="padding: 0.4rem 0.6rem;" data-details-idx="${idx}" value="${p.details || ""}">
-            </td>
-          </tr>
-        `).join("");
-      }
-
-      // Save Prices
-      btnSavePrices.addEventListener("click", () => {
-        document.querySelectorAll("[data-price-idx]").forEach(input => {
-          const idx = parseInt(input.getAttribute("data-price-idx"), 10);
-          const val = parseInt(input.value, 10);
-          if (!isNaN(val)) currentPrices[idx].price = val;
-        });
-
-        document.querySelectorAll("[data-details-idx]").forEach(input => {
-          const idx = parseInt(input.getAttribute("data-details-idx"), 10);
-          currentPrices[idx].details = input.value.trim();
-        });
-
-        saveStoredPrices(currentPrices);
-        showToast("Prices saved successfully!");
-      });
 
       // Image Compression via Canvas
       designPhotoFile.addEventListener("change", (e) => {
@@ -765,7 +712,6 @@
         designTitleEn.value = item.title;
         designTitleGu.value = item.titleGu || "";
         designCategory.value = item.category;
-        designPriceTag.value = item.priceEstimate || "";
         designDescEn.value = item.description;
         designDescGu.value = item.descriptionGu || "";
         designPreviewImg.src = item.image;
@@ -786,14 +732,11 @@
         e.preventDefault();
 
         const id = editDesignId.value || `des-${Date.now()}`;
-        const priceVal = designPriceTag.value.trim() || "Ask for price";
         const newDesign = {
           id: id,
           title: designTitleEn.value.trim(),
           titleGu: designTitleGu.value.trim() || designTitleEn.value.trim(),
           category: designCategory.value,
-          priceEstimate: priceVal,
-          priceEstimateGu: priceVal === "Ask for price" ? "ભાવ માટે પૂછો" : priceVal,
           image: designImageSrc.value,
           description: designDescEn.value.trim(),
           descriptionGu: designDescGu.value.trim() || designDescEn.value.trim()
@@ -817,10 +760,9 @@
       // Export JSON
       btnExportJson.addEventListener("click", () => {
         const exportData = {
-          version: "1.0",
+          version: "2.0",
           exportDate: new Date().toISOString(),
-          designs: currentDesigns,
-          prices: currentPrices
+          designs: currentDesigns
         };
 
         const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
@@ -833,7 +775,7 @@
         showToast("Backup file downloaded.");
       });
 
-      // Import JSON
+      // Import JSON (also handles older backup files cleanly)
       btnTriggerImport.addEventListener("click", () => importFileInput.click());
       importFileInput.addEventListener("change", (e) => {
         const file = e.target.files[0];
@@ -844,16 +786,21 @@
           try {
             const data = JSON.parse(event.target.result);
             if (data.designs && Array.isArray(data.designs)) {
-              currentDesigns = data.designs;
+              currentDesigns = data.designs.map((d, i) => ({
+                id: d.id || `des-${Date.now()}-${i}`,
+                title: d.title || "",
+                titleGu: d.titleGu || d.title || "",
+                category: d.category || "normal-blouse",
+                image: d.image || "images/placeholders/normal-blouse.svg",
+                description: d.description || "",
+                descriptionGu: d.descriptionGu || d.description || ""
+              }));
               saveStoredDesigns(currentDesigns);
+              renderAdminDesigns();
+              showToast("Backup successfully restored!");
+            } else {
+              alert("Invalid backup file: missing designs array.");
             }
-            if (data.prices && Array.isArray(data.prices)) {
-              currentPrices = data.prices;
-              saveStoredPrices(currentPrices);
-            }
-            renderAdminDesigns();
-            renderAdminPrices();
-            showToast("Backup successfully restored!");
           } catch (err) {
             alert("Error parsing backup JSON file: " + err.message);
           }
@@ -863,13 +810,10 @@
 
       // Reset to defaults
       btnResetDefaults.addEventListener("click", () => {
-        if (confirm("Reset all designs and prices to default initial catalog? This will overwrite local changes.")) {
+        if (confirm("Reset all designs to default initial catalog? This will overwrite local changes.")) {
           localStorage.removeItem(CONFIG.STORAGE_KEY_DESIGNS);
-          localStorage.removeItem(CONFIG.STORAGE_KEY_PRICES);
           currentDesigns = getStoredDesigns();
-          currentPrices = getStoredPrices();
           renderAdminDesigns();
-          renderAdminPrices();
           showToast("Catalog reset to defaults.");
         }
       });

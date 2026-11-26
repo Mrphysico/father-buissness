@@ -17,7 +17,6 @@ const CONFIG = {
   HOURS_GUJARATI: "સોમવાર થી શનિવાર: સવારે ૧૦ થી રાત્રે ૮ (રવિવારે રજા)",
   ADMIN_PASSWORD: "ambica123", // Basic password for admin demo
   STORAGE_KEY_DESIGNS: "ambica_designs_v2",
-  STORAGE_KEY_PRICES: "ambica_prices_v2",
   STORAGE_KEY_LANG: "ambica_lang_pref",
   STORAGE_KEY_THEME: "ambica_theme_pref"
 };
@@ -29,8 +28,6 @@ const INITIAL_DESIGNS = [
     title: "Everyday Normal Blouse",
     titleGu: "રોજિંદું સાદું બ્લાઉઝ",
     category: "normal-blouse",
-    priceEstimate: "Ask for price",
-    priceEstimateGu: "ભાવ માટે પૂછો",
     image: "images/placeholders/normal-blouse.svg",
     description: "Crisp, comfortable everyday blouse with clean round, U, or square neckline, standard cotton lining, smooth hook-eye or zip finish, and generous inside seam margins.",
     descriptionGu: "ગોળ, યુ અથવા ચોરસ ગળાની ડિઝાઇન, કોટન અસ્તર, હૂક-આઇ કે ઝિપ ફિનિશિંગ અને અંદર પૂરતા માર્જિન સાથે રોજિંદા પહેરવા માટે આરામદાયક સાદું બ્લાઉઝ."
@@ -40,8 +37,6 @@ const INITIAL_DESIGNS = [
     title: "Designer Cut Fancy Blouse",
     titleGu: "ડિઝાઇનર કટ ફેન્સી બ્લાઉઝ",
     category: "fancy-blouse",
-    priceEstimate: "Ask for price",
-    priceEstimateGu: "ભાવ માટે પૂછો",
     image: "images/placeholders/fancy-blouse.svg",
     description: "Tailored princess-cut or padded fancy blouse featuring stylish boat neck, sweetheart or deep statement back, puff or elbow sleeves, potli buttons, and custom piping.",
     descriptionGu: "પ્રિન્સેસ કટ કે પેડેડ ફિટિંગ, બોટ નેક અથવા સ્વીટહાર્ટ ગળું, સ્ટાઇલિશ બેક ડિઝાઇન, પોટલી બટન અને પાઇપિંગ ફિનિશિંગ સાથે આકર્ષક ફેન્સી બ્લાઉઝ."
@@ -51,8 +46,6 @@ const INITIAL_DESIGNS = [
     title: "Custom Resham & Zari Embroidery Work",
     titleGu: "કસ્ટમ રેશમ અને જરી એમ્બ્રોઇડરી વર્ક",
     category: "embroidery",
-    priceEstimate: "Ask for price",
-    priceEstimateGu: "ભાવ માટે પૂછો",
     image: "images/placeholders/embroidery.svg",
     description: "Fine machine and thread embroidery with floral vines, zari motifs, scalloped necklines, and neat sleeve borders customized to match your saree or suit.",
     descriptionGu: "તમારી સાડી કે સૂટને મેચ થાય તેવી સુંદર ફ્લોરલ વેલ, જરી બુટ્ટા, ગળાની ડિઝાઇન અને સ્લીવ બોર્ડર સાથે ઝીણવટભર્યું એમ્બ્રોઇડરી વર્ક."
@@ -62,8 +55,6 @@ const INITIAL_DESIGNS = [
     title: "Intricate Beads & Mirror Handwork",
     titleGu: "મોતી, કસબ અને મિરર હેન્ડવર્ક",
     category: "handwork",
-    priceEstimate: "Ask for price",
-    priceEstimateGu: "ભાવ માટે પૂછો",
     image: "images/placeholders/handwork.svg",
     description: "Artisanal hand-stitched kasab, moti, cut-dana, sequin, and original mirror detailing crafted carefully by hand for festive and wedding-occasion blouses and suits.",
     descriptionGu: "તહેવારો અને ખાસ પ્રસંગો માટે બ્લાઉઝ અને સૂટ પર હાથેથી ગૂંથેલું મોતી, કસબ, કટ-દાણા, સીક્વન્સ અને અસલી મિરર હેન્ડવર્ક."
@@ -73,8 +64,6 @@ const INITIAL_DESIGNS = [
     title: "Tailored Daily & Office Wear Kurtis",
     titleGu: "રોજિંદા અને ઓફિસ માટે સ્ટાઇલિશ કુર્તી",
     category: "kurtis",
-    priceEstimate: "Ask for price",
-    priceEstimateGu: "ભાવ માટે પૂછો",
     image: "images/placeholders/kurtis.svg",
     description: "Breathable straight-cut and A-line cotton or rayon kurtis with clean side slits, neat placket stitching, and flattering armhole fitting for all-day comfort.",
     descriptionGu: "કોટન કે રેયોન ફેબ્રિકમાં સ્ટ્રેટ કટ અને એ-લાઇન કુર્તી, પરફેક્ટ બગલ ફિટિંગ, સાઇડ કટ અને આખો દિવસ આરામદાયક રહે તેવી સિલાઈ."
@@ -84,8 +73,6 @@ const INITIAL_DESIGNS = [
     title: "Festive Lace & Yoke Fancy Kurtis",
     titleGu: "લેસ અને યોક ડિઝાઇન ફેન્સી કુર્તી",
     category: "fancy-kurtis",
-    priceEstimate: "Ask for price",
-    priceEstimateGu: "ભાવ માટે પૂછો",
     image: "images/placeholders/fancy-kurtis.svg",
     description: "Graceful party and festive kurtis with mulmul lining, designer yoke patterns, scalloped lace borders, flared or bell sleeves, and custom tassel accents.",
     descriptionGu: "મલમલ અસ્તર, ડિઝાઇનર યોક પેટર્ન, લેસ બોર્ડર, બેલ સ્લીવ્સ અને સુંદર લટકણ સાથે તહેવાર અને પાર્ટી માટે ખાસ ફેન્સી કુર્તી."
@@ -95,78 +82,9 @@ const INITIAL_DESIGNS = [
     title: "Custom Patiala & Straight Punjabi Suits",
     titleGu: "કસ્ટમ પટિયાલા અને સ્ટ્રેટ પંજાબી સૂટ",
     category: "punjabi-suits",
-    priceEstimate: "Ask for price",
-    priceEstimateGu: "ભાવ માટે પૂછો",
     image: "images/placeholders/punjabi-suits.svg",
     description: "Well-proportioned Punjabi suits tailored with pleated Patiala salwar, trouser pant, or churidar, neat piping finishes, and perfectly balanced kameez fitting.",
     descriptionGu: "ઘેરવાળી પટિયાલા સલવાર, પેન્ટ કે ચૂડીદાર સાથે પરફેક્ટ ફિટિંગ વાળો પંજાબી સૂટ, પાઇપિંગ અને દુપટ્ટા ફિનિશિંગ સાથે."
-  }
-];
-
-// Initial starting prices (placeholder rates editable in Admin)
-const INITIAL_PRICES = [
-  {
-    id: "pr-1",
-    name: "Normal Blouse",
-    nameGu: "સાદું બ્લાઉઝ (Normal Blouse)",
-    price: 500,
-    unit: "starting",
-    details: "Placeholder rate (edit in Admin) — Round/square neck, hook-eye or zip, cotton lining",
-    detailsGu: "અંદાજિત દર (એડમિનમાં બદલી શકાય) — ગોળ/ચોરસ ગળું, હૂક કે ઝિપ, કોટન અસ્તર"
-  },
-  {
-    id: "pr-2",
-    name: "Fancy Blouse",
-    nameGu: "ફેન્સી બ્લાઉઝ (Fancy Blouse)",
-    price: 850,
-    unit: "starting",
-    details: "Placeholder rate (edit in Admin) — Princess cut, boat neck, padded cups, back pattern, potli buttons",
-    detailsGu: "અંદાજિત દર (એડમિનમાં બદલી શકાય) — પ્રિન્સેસ કટ, બોટ નેક, પેડેડ કપ્સ, બેક ડિઝાઇન, પોટલી બટન"
-  },
-  {
-    id: "pr-3",
-    name: "Embroidery Work",
-    nameGu: "એમ્બ્રોઇડરી વર્ક (Embroidery Work)",
-    price: 1200,
-    unit: "starting",
-    details: "Placeholder rate (edit in Admin) — Custom thread & zari embroidery motifs on neck, back & sleeves",
-    detailsGu: "અંદાજિત દર (એડમિનમાં બદલી શકાય) — ગળા, પીઠ અને બાંય પર કસ્ટમ દોરા અને જરી એમ્બ્રોઇડરી વર્ક"
-  },
-  {
-    id: "pr-4",
-    name: "Handwork",
-    nameGu: "હાથ વર્ક / હેન્ડવર્ક (Handwork)",
-    price: 1500,
-    unit: "starting",
-    details: "Placeholder rate (edit in Admin) — Hand-stitched beads, moti, cut-dana, mirror & kasab detailing",
-    detailsGu: "અંદાજિત દર (એડમિનમાં બદલી શકાય) — હાથથી ગૂંથેલા મોતી, કટ-દાણા, મિરર અને કસબ હેન્ડવર્ક"
-  },
-  {
-    id: "pr-5",
-    name: "Kurtis",
-    nameGu: "કુર્તી (Kurtis)",
-    price: 600,
-    unit: "starting",
-    details: "Placeholder rate (edit in Admin) — Straight cut or A-line kurti, side slits, neat neck & sleeve finish",
-    detailsGu: "અંદાજિત દર (એડમિનમાં બદલી શકાય) — સ્ટ્રેટ કટ કે એ-લાઇન કુર્તી, સાઇડ કટ અને નેક-સ્લીવ ફિનિશિંગ"
-  },
-  {
-    id: "pr-6",
-    name: "Fancy Kurtis",
-    nameGu: "ફેન્સી કુર્તી (Fancy Kurtis)",
-    price: 900,
-    unit: "starting",
-    details: "Placeholder rate (edit in Admin) — Full lining, designer yoke, lace borders, stylish sleeves & latkans",
-    detailsGu: "અંદાજિત દર (એડમિનમાં બદલી શકાય) — ફૂલ અસ્તર, ડિઝાઇનર યોક, લેસ બોર્ડર, સ્ટાઇલિશ સ્લીવ્સ અને લટકણ"
-  },
-  {
-    id: "pr-7",
-    name: "Punjabi Suits",
-    nameGu: "પંજાબી સૂટ (Punjabi Suits)",
-    price: 1100,
-    unit: "starting",
-    details: "Placeholder rate (edit in Admin) — Kameez with Patiala salwar, pant or churidar, lining & piping",
-    detailsGu: "અંદાજિત દર (એડમિનમાં બદલી શકાય) — પટિયાલા સલવાર, પેન્ટ કે ચૂડીદાર સાથે કમીઝ, અસ્તર અને પાઇપિંગ"
   }
 ];
 
@@ -228,10 +146,10 @@ const INITIAL_FAQS = [
     answerGu: "અમે ૧૦૦% પરફેક્ટ ફિટિંગની ખાતરી આપીએ છીએ! કપડાં લીધા પછી ૧૫ દિવસ સુધી કોઈપણ નાનો ફેરફાર સંપૂર્ણપણે મફત કરી આપવામાં આવે છે. અમે અંદર પૂરતું માર્જિન પણ રાખીએ છીએ જેથી ભવિષ્યમાં છૂટું કે ફીટ કરી શકાય."
   },
   {
-    question: "Do you take advance payment?",
-    questionGu: "શું એડવાન્સ પેમેન્ટ આપવું પડે છે?",
-    answer: "For standard orders, a small nominal token advance (or 30-50%) is appreciated when giving fabric. The remaining amount is paid at the time of trial/pickup. We accept Google Pay, PhonePe, Paytm, UPI, and Cash.",
-    answerGu: "સામાન્ય ઓર્ડર માટે કાપડ આપતી વખતે સામાન્ય ટોકન અથવા ૩૦% થી ૫૦% એડવાન્સ લેવામાં આવે છે. બાકીની રકમ ટ્રાયલ અથવા ડિલિવરી વખતે આપવાની રહે છે. અમે Google Pay, PhonePe, UPI અને રોકડ સ્વીકારીએ છીએ."
+    question: "How do I know stitching rates and payment options?",
+    questionGu: "સિલાઈના ભાવ અને પેમેન્ટ માટે શું વ્યવસ્થા છે?",
+    answer: "Stitching rates vary based on the fabric, pattern, embroidery, or handwork you choose. Please call or WhatsApp us—or visit our Kandivali West shop—for exact rates. We accept Google Pay, PhonePe, Paytm, UPI, and Cash.",
+    answerGu: "સિલાઈનો ભાવ તમારા કાપડ, ડિઝાઇન, એમ્બ્રોઇડરી કે હેન્ડવર્ક મુજબ નક્કી થાય છે. ભાવ જાણવા માટે કૃપા કરીને અમને કૉલ કે વોટ્સએપ કરો અથવા કાંદિવલી વેસ્ટ દુકાને પધારો. અમે Google Pay, PhonePe, Paytm, UPI અને રોકડ સ્વીકારીએ છીએ."
   },
   {
     question: "How early should I book for wedding & festival seasons?",
@@ -248,7 +166,6 @@ const TRANSLATIONS = {
     shopName: "Ambica Ladies Tailor",
     tagline: "Colours stitched to fit you",
     navDesigns: "Designs",
-    navPrices: "Prices",
     navGuide: "Measurement Guide",
     navHowItWorks: "How It Works",
     navOrder: "Order Now",
@@ -291,17 +208,6 @@ const TRANSLATIONS = {
     lightboxNext: "Next design",
     lightboxClose: "Close lightbox",
     noDesignsFound: "No designs found matching this category.",
-
-    // Prices Section
-    pricesTitle: "Transparent Starting Prices",
-    pricesSubtitle: "Honest craftsmanship at reasonable rates. Final prices depend on fabric intricacy, neck patterns, embroidery, and handwork.",
-    priceNoteHeading: "Please Note:",
-    priceNoteText: "The prices listed above are placeholder starting rates for standard stitching with plain lining (editable in the Admin Portal). Custom embroidery work, intricate handwork, mirror/maggam work, and specialized designer latkans will be estimated transparently after checking your fabric.",
-    tableHeadItem: "Category",
-    tableHeadPrice: "Starting From",
-    tableHeadDetails: "Includes / Highlights",
-    tableHeadAction: "Action",
-    btnBookThisPrice: "Book Now",
 
     // Measurement Guide
     guideTitle: "Measurement Guide",
@@ -400,7 +306,7 @@ const TRANSLATIONS = {
 
     // FAQ Section
     faqTitle: "Frequently Asked Questions",
-    faqSubtitle: "Everything you need to know about our stitching process, timing, alterations and pricing.",
+    faqSubtitle: "Everything you need to know about our stitching process, timing, measurements, and alterations — call or WhatsApp anytime for rates.",
 
     // Contact Section
     contactTitle: "Visit or Contact Us",
@@ -408,6 +314,7 @@ const TRANSLATIONS = {
     contactAddressLabel: "Shop Address",
     contactHoursLabel: "Business Hours",
     contactPhoneLabel: "Phone & WhatsApp",
+    contactRatesNote: "Call or WhatsApp for rates",
     btnCallNow1: "Call +91 98209 21522",
     btnCallNow2: "Call +91 79773 08174",
     btnWhatsAppDirect: "Chat on WhatsApp",
@@ -441,7 +348,6 @@ const TRANSLATIONS = {
     shopName: "અંબિકા લેડીઝ ટેલર",
     tagline: "તમારા માપ અને મનપસંદ રંગોની સિલાઈ",
     navDesigns: "ડિઝાઇન્સ",
-    navPrices: "કિંમત દર",
     navGuide: "માપ માર્ગદર્શિકા",
     navHowItWorks: "કેવી રીતે કામ થાય છે",
     navOrder: "ઓર્ડર કરો",
@@ -484,17 +390,6 @@ const TRANSLATIONS = {
     lightboxNext: "આગલી ડિઝાઇન",
     lightboxClose: "લાઈટબોક્સ બંધ કરો",
     noDesignsFound: "આ કેટેગરીમાં કોઈ ડિઝાઇન મળી નથી.",
-
-    // Prices Section
-    pricesTitle: "સ્પષ્ટ અને વ્યાજબી કિંમતો",
-    pricesSubtitle: "કોઈ છૂપો ચાર્જ નહીં, ચોખ્ખી અને ટકાઉ સિલાઈ. આખરી કિંમત કાપડ, એમ્બ્રોઇડરી અને વર્કના આધારે નક્કી થશે.",
-    priceNoteHeading: "ખાસ નોંધ:",
-    priceNoteText: "ઉપર જણાવેલ કિંમતો સાદા અસ્તર સાથેની સિલાઈના અંદાજિત શરૂઆતી દર છે જે એડમિન પોર્ટલમાંથી બદલી શકાય છે. હેવી એમ્બ્રોઇડરી વર્ક, ઝીણવટભર્યું હેન્ડવર્ક, મિરર/મગ્ગમ વર્ક અથવા સ્પેશિયલ હેન્ડમેડ લટકણનો ચાર્જ કાપડ જોયા પછી પારદર્શક રીતે જણાવવામાં આવશે.",
-    tableHeadItem: "કેટેગરી",
-    tableHeadPrice: "શરૂઆતી કિંમત",
-    tableHeadDetails: "વિગત / ખાસિયત",
-    tableHeadAction: "પસંદગી",
-    btnBookThisPrice: "ઓર્ડર કરો",
 
     // Measurement Guide
     guideTitle: "માપ લેવાની માર્ગદર્શિકા",
@@ -593,7 +488,7 @@ const TRANSLATIONS = {
 
     // FAQ Section
     faqTitle: "વારંવાર પૂછાતા પ્રશ્નો (FAQ)",
-    faqSubtitle: "સિલાઈનો સમય, ડિઝાઇન, માપ, ફિટિંગ અને પેમેન્ટ સંબંધિત મહત્વપૂર્ણ માહિતી.",
+    faqSubtitle: "સિલાઈનો સમય, ડિઝાઇન, માપ અને ફિટિંગ સંબંધિત મહત્વપૂર્ણ માહિતી — ભાવ જાણવા માટે કૉલ અથવા વોટ્સએપ કરો.",
 
     // Contact Section
     contactTitle: "અમારી મુલાકાત લો અથવા સંપર્ક કરો",
@@ -601,6 +496,7 @@ const TRANSLATIONS = {
     contactAddressLabel: "દુકાનનું સરનામું",
     contactHoursLabel: "સમયપત્રક",
     contactPhoneLabel: "ફોન અને વોટ્સએપ",
+    contactRatesNote: "ભાવ માટે કૉલ અથવા વોટ્સએપ કરો",
     btnCallNow1: "કોલ: +91 98209 21522",
     btnCallNow2: "કોલ: +91 79773 08174",
     btnWhatsAppDirect: "વોટ્સએપ પર વાત કરો",
@@ -631,13 +527,25 @@ const TRANSLATIONS = {
 };
 
 // Storage helper functions
+function sanitizeDesign(d) {
+  return {
+    id: d.id,
+    title: d.title,
+    titleGu: d.titleGu || d.title,
+    category: d.category,
+    image: d.image,
+    description: d.description,
+    descriptionGu: d.descriptionGu || d.description
+  };
+}
+
 function getStoredDesigns() {
   try {
     const raw = localStorage.getItem(CONFIG.STORAGE_KEY_DESIGNS);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+        return parsed.map(sanitizeDesign);
       }
     }
   } catch (e) {
@@ -648,35 +556,10 @@ function getStoredDesigns() {
 
 function saveStoredDesigns(designs) {
   try {
-    localStorage.setItem(CONFIG.STORAGE_KEY_DESIGNS, JSON.stringify(designs));
+    localStorage.setItem(CONFIG.STORAGE_KEY_DESIGNS, JSON.stringify(designs.map(sanitizeDesign)));
     return true;
   } catch (e) {
     console.error("Could not save designs to localStorage:", e);
-    return false;
-  }
-}
-
-function getStoredPrices() {
-  try {
-    const raw = localStorage.getItem(CONFIG.STORAGE_KEY_PRICES);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
-      }
-    }
-  } catch (e) {
-    console.warn("Could not read stored prices:", e);
-  }
-  return INITIAL_PRICES;
-}
-
-function saveStoredPrices(prices) {
-  try {
-    localStorage.setItem(CONFIG.STORAGE_KEY_PRICES, JSON.stringify(prices));
-    return true;
-  } catch (e) {
-    console.error("Could not save prices to localStorage:", e);
     return false;
   }
 }

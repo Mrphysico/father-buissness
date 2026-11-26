@@ -9,7 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
     lang: getSavedLanguage(),
     theme: getSavedTheme(),
     designs: getStoredDesigns(),
-    prices: getStoredPrices(),
     activeCategory: "all",
     lightboxIndex: 0,
     filteredDesigns: [],
@@ -36,12 +35,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxTitle = document.getElementById("lightboxTitle");
   const lightboxCategory = document.getElementById("lightboxCategory");
-  const lightboxPrice = document.getElementById("lightboxPrice");
   const lightboxDesc = document.getElementById("lightboxDesc");
   const lightboxOrderBtn = document.getElementById("lightboxOrderBtn");
   const lightboxEnquireBtn = document.getElementById("lightboxEnquireBtn");
-
-  const pricesTableBody = document.getElementById("pricesTableBody");
 
   const guideTabs = document.querySelectorAll(".guide-tab-btn");
   const guideTabContents = document.querySelectorAll(".guide-tab-content");
@@ -200,7 +196,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Refresh dynamic sections
     renderDesigns();
-    renderPrices();
     renderReviews();
     renderFaqs();
 
@@ -261,15 +256,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function getDesignPriceLabel(item) {
-    if (state.lang === "gu") {
-      if (!item.priceEstimate || item.priceEstimate === "Ask for price") {
-        return item.priceEstimateGu || "ભાવ માટે પૂછો";
-      }
-    }
-    return item.priceEstimate || "Ask for price";
-  }
-
   function renderDesigns() {
     if (!galleryGrid) return;
 
@@ -293,14 +279,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const title = (state.lang === "gu" && item.titleGu) ? item.titleGu : item.title;
       const desc = (state.lang === "gu" && item.descriptionGu) ? item.descriptionGu : item.description;
       const categoryLabel = getCategoryName(item.category);
-      const priceLabel = getDesignPriceLabel(item);
 
       return `
         <article class="design-card" data-index="${index}" tabindex="0" aria-label="${title}">
           <div class="design-image-wrap">
             <img src="${item.image}" alt="${title}" class="design-img" loading="lazy">
             <span class="design-category-tag">${categoryLabel}</span>
-            <span class="design-price-tag">${priceLabel}</span>
           </div>
           <div class="design-info">
             <h3 class="design-title">${title}</h3>
@@ -382,14 +366,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const title = (state.lang === "gu" && item.titleGu) ? item.titleGu : item.title;
     const desc = (state.lang === "gu" && item.descriptionGu) ? item.descriptionGu : item.description;
-    const priceLabel = getDesignPriceLabel(item);
     const t = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
 
     lightboxImg.src = item.image;
     lightboxImg.alt = title;
     lightboxTitle.textContent = title;
     lightboxCategory.textContent = getCategoryName(item.category);
-    lightboxPrice.textContent = priceLabel;
     lightboxDesc.textContent = desc;
 
     if (lightboxOrderBtn) {
@@ -408,7 +390,7 @@ document.addEventListener("DOMContentLoaded", () => {
         lightboxEnquireBtn.textContent = t.btnEnquire;
       }
       lightboxEnquireBtn.onclick = () => {
-        const msg = `Hello ${CONFIG.BUSINESS_NAME}! I am interested in this design: *${title}* (${priceLabel}). Could you please share more details?`;
+        const msg = `Hello ${CONFIG.BUSINESS_NAME}! I am interested in this design: *${title}*. Could you please share more details and rates?`;
         window.open(`https://wa.me/${CONFIG.PHONE_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
       };
     }
@@ -503,64 +485,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 6. Prices Table Rendering
-  // ------------------------------------------------------------------------
-  function renderPrices() {
-    if (!pricesTableBody) return;
-    const t = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
-
-    pricesTableBody.innerHTML = state.prices.map(item => {
-      const name = (state.lang === "gu" && item.nameGu) ? item.nameGu : item.name;
-      const details = (state.lang === "gu" && item.detailsGu) ? item.detailsGu : item.details;
-      return `
-        <tr>
-          <td>
-            <div class="price-item-name">${name}</div>
-          </td>
-          <td>
-            <div class="price-item-tag">₹${item.price}</div>
-            <div class="price-item-unit">${item.unit || "starting"}</div>
-          </td>
-          <td>
-            <div class="price-item-details">${details}</div>
-          </td>
-          <td>
-            <button type="button" class="btn btn-magenta" style="padding: 0.45rem 1rem; font-size: 0.85rem;" data-book-price="${name}" data-price-item="${item.name}">
-              ${t.btnBookThisPrice}
-            </button>
-          </td>
-        </tr>
-      `;
-    }).join("");
-
-    pricesTableBody.querySelectorAll("[data-book-price]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const itemType = btn.getAttribute("data-book-price");
-        const itemKey = btn.getAttribute("data-price-item");
-        const orderSection = document.getElementById("order");
-        const itemSelect = document.getElementById("orderItemType");
-        const notesInput = document.getElementById("orderNotes");
-        const nameInput = document.getElementById("orderName");
-
-        if (itemSelect && itemKey) {
-          const hasOption = Array.from(itemSelect.options).some(opt => opt.value === itemKey);
-          if (hasOption) itemSelect.value = itemKey;
-        }
-        if (notesInput) {
-          notesInput.value = `Selected Category: ${itemType}`;
-        }
-        if (orderSection) {
-          orderSection.scrollIntoView({ behavior: "smooth" });
-          setTimeout(() => {
-            if (nameInput) nameInput.focus();
-          }, 600);
-        }
-      });
-    });
-  }
-
-  // ------------------------------------------------------------------------
-  // 7. Measurement Guide Tabs & WhatsApp Formatter
+  // 6. Measurement Guide Tabs & WhatsApp Formatter
   // ------------------------------------------------------------------------
   guideTabs.forEach(tab => {
     tab.addEventListener("click", () => {
@@ -982,10 +907,6 @@ _Please confirm my fitting reservation. Thank you!_`;
     if (e.key === CONFIG.STORAGE_KEY_DESIGNS) {
       state.designs = getStoredDesigns();
       renderDesigns();
-    }
-    if (e.key === CONFIG.STORAGE_KEY_PRICES) {
-      state.prices = getStoredPrices();
-      renderPrices();
     }
   });
 

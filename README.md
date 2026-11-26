@@ -21,11 +21,11 @@ A production-ready, fully responsive, accessible website built for **Ambica Ladi
 - **Dark Mode**: High-contrast, glowing night theme with instant toggle and persistent user preference.
 - **100% Bilingual (English & Gujarati)**:
   - Instant site-wide language switching with natural, respectful Gujarati translations (`ગુજરાતી`).
-  - Covers navigation, hero, design names, descriptions, price lists, measurement terms, step-by-step process, form placeholders, FAQs, testimonials, and shop contact details.
+  - Covers navigation, hero, design names, descriptions, measurement terms, step-by-step process, form placeholders, FAQs, testimonials, and shop contact details.
 - **Interactive Designs Gallery & Lightbox**:
   - Filter across all 7 categories: *All Designs, Normal Blouse, Fancy Blouse, Embroidery Work, Handwork, Kurtis, Fancy Kurtis, Punjabi Suits*.
   - Full-screen lightbox with previous/next buttons, touch swipe on mobile, and keyboard navigation (`←`, `→`, `Esc`).
-  - One-click **"Order This Design"** button that pre-populates the order form with the selected category and design name.
+  - One-click **"Order This Design"** button that pre-populates the order form with the selected category and design name, plus **"Enquire on WhatsApp"**.
 - **Visual Measurement Guide**:
   - Tabbed guide for **Blouse Measurements** and **Kurti / Fancy Kurti / Punjabi Suit Measurements**.
   - Custom illustrated SVG diagrams highlighting exact measurement points (bust, waist, hip, shoulder, sleeve, armhole, neck depth).
@@ -36,17 +36,16 @@ A production-ready, fully responsive, accessible website built for **Ambica Ladi
 - **Customer Reviews Carousel**:
   - Auto-rotating carousel with manual arrows, dot indicators, and pause-on-hover/touch.
 - **Interactive FAQ Accordion**:
-  - Answers common questions regarding turnaround time, bringing Pinterest/Instagram photos, measurements, alteration guarantees, and festival rush.
+  - Answers common questions regarding turnaround time, bringing Pinterest/Instagram photos, measurements, alteration guarantees, rates enquiry, and festival rush.
 - **Contact & Map**:
-  - Two tap-to-call phone buttons (`+91 98209 21522` & `+91 79773 08174`), direct WhatsApp chat, responsive Google Maps embed for Rughania Arcade, Mathuradas Road, Kandivali West, Mumbai, **"Get Directions"** link, business hours, and social link.
+  - Two tap-to-call phone buttons (`+91 98209 21522` & `+91 79773 08174`), direct WhatsApp chat, "Call or WhatsApp for rates" notice, responsive Google Maps embed for Rughania Arcade, Mathuradas Road, Kandivali West, Mumbai, **"Get Directions"** link, business hours, and social link.
 - **Floating WhatsApp Button**:
   - Persistent, pulsating bottom-right button for immediate mobile engagement.
 - **Admin Management Portal (`admin.html`)**:
   - Password protected (default: `ambica123`).
   - Add, edit, and delete designs across all 7 categories.
   - In-browser canvas image compression: automatically shrinks heavy camera photos from mobile phones to web-optimized sizes before storing.
-  - Edit starting prices directly.
-  - Instant live sync with the customer website via `localStorage` (`ambica_designs_v2` & `ambica_prices_v2`).
+  - Instant live sync with the customer website via `localStorage` (`ambica_designs_v2`).
   - Export and import JSON backups to easily move data between devices.
 - **SEO & Social Sharing Ready**:
   - Open Graph & Twitter Cards with custom 1200x630 banner (`images/og-banner.svg`).
@@ -61,7 +60,7 @@ A production-ready, fully responsive, accessible website built for **Ambica Ladi
 father-buissness-main/
 │
 ├── index.html              # Main customer-facing website
-├── admin.html              # Tailor administration portal (designs & prices)
+├── admin.html              # Tailor administration portal (designs catalog)
 ├── sitemap.xml             # Search engine XML sitemap
 ├── robots.txt              # Web crawler instructions
 ├── README.md               # Complete documentation & deployment guide
@@ -70,7 +69,7 @@ father-buissness-main/
 │   └── style.css           # Clean, mobile-first CSS with dark mode tokens
 │
 ├── js/
-│   ├── data.js             # Initial designs, prices, translations & storage helpers
+│   ├── data.js             # Initial designs, translations & storage helpers
 │   └── main.js             # Interactive logic: gallery, lightbox, forms, i18n
 │
 └── images/
@@ -125,18 +124,13 @@ The Admin page lets you or any family member easily maintain the website without
    - Click **"+ Add New Design"**.
    - Enter title in English and Gujarati.
    - Choose one of the 7 categories (*Normal Blouse, Fancy Blouse, Embroidery Work, Handwork, Kurtis, Fancy Kurtis, Punjabi Suits*).
-   - Enter a price estimate badge (e.g. `₹850+` or leave as `Ask for price`).
    - Select a photo from your phone/computer. The browser will automatically compress and resize it.
    - Click **Save Design**. The design appears immediately on the main website!
-4. **Edit Prices**:
-   - Click the **"💰 Price List Settings"** tab.
-   - Replace the placeholder price numbers or details in the table with your actual rates.
-   - Click **"💾 Save All Prices"**.
-5. **Moving Data Between Devices (Export / Import)**:
+4. **Moving Data Between Devices (Export / Import)**:
    - Click the **"💾 Backup & Sync"** tab.
    - Click **"Export to JSON File"** to download a backup file.
    - Send this JSON file to another device via WhatsApp or email.
-   - On the other device, open `admin.html`, click **"Choose JSON File to Import"**, and select the file. All designs and prices are restored instantly!
+   - On the other device, open `admin.html`, click **"Choose JSON File to Import"**, and select the file. All designs are restored instantly!
 
 > **Note on Upgrading to Cloud Database (Firebase/Supabase)**:  
 > Currently, the admin panel uses browser `localStorage`, which requires zero backend fees and works offline. If you'd like changes made on your laptop to automatically appear on someone else's phone without importing a file, you can connect **Firebase Firestore** by swapping the two functions `getStoredDesigns()` and `saveStoredDesigns()` in `js/data.js` with Firebase SDK calls (`getDocs` and `setDoc`).
