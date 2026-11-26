@@ -278,12 +278,14 @@ document.addEventListener("DOMContentLoaded", () => {
     galleryGrid.innerHTML = state.filteredDesigns.map((item, index) => {
       const title = (state.lang === "gu" && item.titleGu) ? item.titleGu : item.title;
       const desc = (state.lang === "gu" && item.descriptionGu) ? item.descriptionGu : item.description;
+      const altText = (state.lang === "gu" && item.altGu) ? item.altGu : (item.alt || title);
       const categoryLabel = getCategoryName(item.category);
+      const fallbackImage = getCategoryFallbackImage(item.category);
 
       return `
         <article class="design-card" data-index="${index}" tabindex="0" aria-label="${title}">
           <div class="design-image-wrap">
-            <img src="${item.image}" alt="${title}" class="design-img" loading="lazy">
+            <img src="${item.image}" alt="${altText}" class="design-img" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImage}';">
             <span class="design-category-tag">${categoryLabel}</span>
           </div>
           <div class="design-info">
@@ -366,10 +368,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const title = (state.lang === "gu" && item.titleGu) ? item.titleGu : item.title;
     const desc = (state.lang === "gu" && item.descriptionGu) ? item.descriptionGu : item.description;
+    const altText = (state.lang === "gu" && item.altGu) ? item.altGu : (item.alt || title);
     const t = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
 
+    lightboxImg.onerror = () => {
+      lightboxImg.onerror = null;
+      lightboxImg.src = getCategoryFallbackImage(item.category);
+    };
     lightboxImg.src = item.image;
-    lightboxImg.alt = title;
+    lightboxImg.alt = altText;
     lightboxTitle.textContent = title;
     lightboxCategory.textContent = getCategoryName(item.category);
     lightboxDesc.textContent = desc;

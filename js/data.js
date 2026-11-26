@@ -21,6 +21,34 @@ const CONFIG = {
   STORAGE_KEY_THEME: "ambica_theme_pref"
 };
 
+const CATEGORY_DEFAULT_IMAGES = {
+  "normal-blouse": "images/designs/normal-blouse.jpg",
+  "fancy-blouse": "images/designs/fancy-blouse.jpg",
+  "embroidery": "images/designs/embroidery-work.jpg",
+  "handwork": "images/designs/handwork.jpg",
+  "kurtis": "images/designs/kurtis.jpg",
+  "fancy-kurtis": "images/designs/fancy-kurtis.jpg",
+  "punjabi-suits": "images/designs/punjabi-suits.jpg"
+};
+
+const CATEGORY_FALLBACK_IMAGES = {
+  "normal-blouse": "images/placeholders/normal-blouse.svg",
+  "fancy-blouse": "images/placeholders/fancy-blouse.svg",
+  "embroidery": "images/placeholders/embroidery.svg",
+  "handwork": "images/placeholders/handwork.svg",
+  "kurtis": "images/placeholders/kurtis.svg",
+  "fancy-kurtis": "images/placeholders/fancy-kurtis.svg",
+  "punjabi-suits": "images/placeholders/punjabi-suits.svg"
+};
+
+function getCategoryDefaultImage(category) {
+  return CATEGORY_DEFAULT_IMAGES[category] || "images/designs/normal-blouse.jpg";
+}
+
+function getCategoryFallbackImage(category) {
+  return CATEGORY_FALLBACK_IMAGES[category] || "images/placeholders/normal-blouse.svg";
+}
+
 // Initial design catalog (7 core categories)
 const INITIAL_DESIGNS = [
   {
@@ -28,7 +56,9 @@ const INITIAL_DESIGNS = [
     title: "Everyday Normal Blouse",
     titleGu: "રોજિંદું સાદું બ્લાઉઝ",
     category: "normal-blouse",
-    image: "images/placeholders/normal-blouse.svg",
+    image: "images/designs/normal-blouse.jpg",
+    alt: "Tailored maroon cotton-silk everyday normal blouse with round neck and short sleeves",
+    altGu: "ગોળ ગળા અને શોર્ટ સ્લીવ્સ સાથે મરૂન કોટન-સિલ્કનું રોજિંદું સાદું બ્લાઉઝ",
     description: "Crisp, comfortable everyday blouse with clean round, U, or square neckline, standard cotton lining, smooth hook-eye or zip finish, and generous inside seam margins.",
     descriptionGu: "ગોળ, યુ અથવા ચોરસ ગળાની ડિઝાઇન, કોટન અસ્તર, હૂક-આઇ કે ઝિપ ફિનિશિંગ અને અંદર પૂરતા માર્જિન સાથે રોજિંદા પહેરવા માટે આરામદાયક સાદું બ્લાઉઝ."
   },
@@ -37,7 +67,9 @@ const INITIAL_DESIGNS = [
     title: "Designer Cut Fancy Blouse",
     titleGu: "ડિઝાઇનર કટ ફેન્સી બ્લાઉઝ",
     category: "fancy-blouse",
-    image: "images/placeholders/fancy-blouse.svg",
+    image: "images/designs/fancy-blouse.jpg",
+    alt: "Magenta and gold brocade fancy blouse showing deep back neck with golden dori, latkans, and potli buttons",
+    altGu: "સોનેરી દોરી, લટકણ, પોટલી બટન અને ડીપ બેક ડિઝાઇન સાથે મેજેન્ટા અને ગોલ્ડ બ્રોકેડ ફેન્સી બ્લાઉઝ",
     description: "Tailored princess-cut or padded fancy blouse featuring stylish boat neck, sweetheart or deep statement back, puff or elbow sleeves, potli buttons, and custom piping.",
     descriptionGu: "પ્રિન્સેસ કટ કે પેડેડ ફિટિંગ, બોટ નેક અથવા સ્વીટહાર્ટ ગળું, સ્ટાઇલિશ બેક ડિઝાઇન, પોટલી બટન અને પાઇપિંગ ફિનિશિંગ સાથે આકર્ષક ફેન્સી બ્લાઉઝ."
   },
@@ -46,7 +78,9 @@ const INITIAL_DESIGNS = [
     title: "Custom Resham & Zari Embroidery Work",
     titleGu: "કસ્ટમ રેશમ અને જરી એમ્બ્રોઇડરી વર્ક",
     category: "embroidery",
-    image: "images/placeholders/embroidery.svg",
+    image: "images/designs/embroidery-work.jpg",
+    alt: "Peacock teal silk garment showcasing fine resham thread and scalloped golden zari floral embroidery work",
+    altGu: "પીકોક ટીલ સિલ્ક પર રેશમ દોરા અને ગોલ્ડન જરીના ફ્લોરલ એમ્બ્રોઇડરી વર્કની ડિઝાઇન",
     description: "Fine machine and thread embroidery with floral vines, zari motifs, scalloped necklines, and neat sleeve borders customized to match your saree or suit.",
     descriptionGu: "તમારી સાડી કે સૂટને મેચ થાય તેવી સુંદર ફ્લોરલ વેલ, જરી બુટ્ટા, ગળાની ડિઝાઇન અને સ્લીવ બોર્ડર સાથે ઝીણવટભર્યું એમ્બ્રોઇડરી વર્ક."
   },
@@ -55,7 +89,9 @@ const INITIAL_DESIGNS = [
     title: "Intricate Beads & Mirror Handwork",
     titleGu: "મોતી, કસબ અને મિરર હેન્ડવર્ક",
     category: "handwork",
-    image: "images/placeholders/handwork.svg",
+    image: "images/designs/handwork.jpg",
+    alt: "Royal purple silk blouse featuring hand-stitched pearl moti, golden kasab, beads, and mirror handwork",
+    altGu: "રોયલ પર્પલ સિલ્ક બ્લાઉઝ પર હાથેથી ગૂંથેલું મોતી, ગોલ્ડન કસબ અને મિરર હેન્ડવર્ક",
     description: "Artisanal hand-stitched kasab, moti, cut-dana, sequin, and original mirror detailing crafted carefully by hand for festive and wedding-occasion blouses and suits.",
     descriptionGu: "તહેવારો અને ખાસ પ્રસંગો માટે બ્લાઉઝ અને સૂટ પર હાથેથી ગૂંથેલું મોતી, કસબ, કટ-દાણા, સીક્વન્સ અને અસલી મિરર હેન્ડવર્ક."
   },
@@ -64,7 +100,9 @@ const INITIAL_DESIGNS = [
     title: "Tailored Daily & Office Wear Kurtis",
     titleGu: "રોજિંદા અને ઓફિસ માટે સ્ટાઇલિશ કુર્તી",
     category: "kurtis",
-    image: "images/placeholders/kurtis.svg",
+    image: "images/designs/kurtis.jpg",
+    alt: "Pastel teal straight-cut daily wear pure cotton kurti with notched neckline and placket buttons",
+    altGu: "નોચ્ડ નેકલાઇન અને પ્લેકેટ બટન સાથે પેસ્ટલ ટીલ સ્ટ્રેટ-કટ રોજિંદી કોટન કુર્તી",
     description: "Breathable straight-cut and A-line cotton or rayon kurtis with clean side slits, neat placket stitching, and flattering armhole fitting for all-day comfort.",
     descriptionGu: "કોટન કે રેયોન ફેબ્રિકમાં સ્ટ્રેટ કટ અને એ-લાઇન કુર્તી, પરફેક્ટ બગલ ફિટિંગ, સાઇડ કટ અને આખો દિવસ આરામદાયક રહે તેવી સિલાઈ."
   },
@@ -73,7 +111,9 @@ const INITIAL_DESIGNS = [
     title: "Festive Lace & Yoke Fancy Kurtis",
     titleGu: "લેસ અને યોક ડિઝાઇન ફેન્સી કુર્તી",
     category: "fancy-kurtis",
-    image: "images/placeholders/fancy-kurtis.svg",
+    image: "images/designs/fancy-kurtis.jpg",
+    alt: "Coral crimson silk-blend festive fancy kurti with embroidered yoke, gota lace borders, and neckline tassels",
+    altGu: "એમ્બ્રોઇડરી યોક, ગોટા લેસ બોર્ડર અને લટકણ સાથે ફેસ્ટિવ કોરલ-ક્રિમસન ફેન્સી કુર્તી",
     description: "Graceful party and festive kurtis with mulmul lining, designer yoke patterns, scalloped lace borders, flared or bell sleeves, and custom tassel accents.",
     descriptionGu: "મલમલ અસ્તર, ડિઝાઇનર યોક પેટર્ન, લેસ બોર્ડર, બેલ સ્લીવ્સ અને સુંદર લટકણ સાથે તહેવાર અને પાર્ટી માટે ખાસ ફેન્સી કુર્તી."
   },
@@ -82,7 +122,9 @@ const INITIAL_DESIGNS = [
     title: "Custom Patiala & Straight Punjabi Suits",
     titleGu: "કસ્ટમ પટિયાલા અને સ્ટ્રેટ પંજાબી સૂટ",
     category: "punjabi-suits",
-    image: "images/placeholders/punjabi-suits.svg",
+    image: "images/designs/punjabi-suits.jpg",
+    alt: "Rani pink embroidered Punjabi suit set with kameez, pleated Patiala salwar, and golden-bordered dupatta",
+    altGu: "એમ્બ્રોઇડરી કમીઝ, પ્લીટેડ પટિયાલા સલવાર અને સોનેરી બોર્ડરવાળા દુપટ્ટા સાથે રાની-પિંક પંજાબી સૂટ",
     description: "Well-proportioned Punjabi suits tailored with pleated Patiala salwar, trouser pant, or churidar, neat piping finishes, and perfectly balanced kameez fitting.",
     descriptionGu: "ઘેરવાળી પટિયાલા સલવાર, પેન્ટ કે ચૂડીદાર સાથે પરફેક્ટ ફિટિંગ વાળો પંજાબી સૂટ, પાઇપિંગ અને દુપટ્ટા ફિનિશિંગ સાથે."
   }
@@ -528,12 +570,19 @@ const TRANSLATIONS = {
 
 // Storage helper functions
 function sanitizeDesign(d) {
+  const category = d.category || "normal-blouse";
+  let image = d.image;
+  if (!image || Object.values(CATEGORY_FALLBACK_IMAGES).includes(image)) {
+    image = getCategoryDefaultImage(category);
+  }
   return {
     id: d.id,
     title: d.title,
     titleGu: d.titleGu || d.title,
-    category: d.category,
-    image: d.image,
+    category,
+    image,
+    alt: d.alt || d.title,
+    altGu: d.altGu || d.titleGu || d.title,
     description: d.description,
     descriptionGu: d.descriptionGu || d.description
   };

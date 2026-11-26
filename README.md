@@ -75,16 +75,24 @@ father-buissness-main/
 └── images/
     ├── favicon.svg         # Needle, scissors & thread brand icon
     ├── og-banner.svg       # Social & WhatsApp share preview banner
-    └── placeholders/       # Bespoke SVG category illustrations & measurement guides
+    ├── designs/            # Compressed 800px product photos for all 7 categories
+    │   ├── normal-blouse.jpg
+    │   ├── fancy-blouse.jpg
+    │   ├── embroidery-work.jpg
+    │   ├── handwork.jpg
+    │   ├── kurtis.jpg
+    │   ├── fancy-kurtis.jpg
+    │   └── punjabi-suits.jpg
+    └── placeholders/       # Measurement guides & SVG onerror fallback images
+        ├── guide-blouse.svg
+        ├── guide-dress.svg
         ├── normal-blouse.svg
         ├── fancy-blouse.svg
         ├── embroidery.svg
         ├── handwork.svg
         ├── kurtis.svg
         ├── fancy-kurtis.svg
-        ├── punjabi-suits.svg
-        ├── guide-blouse.svg
-        └── guide-dress.svg
+        └── punjabi-suits.svg
 ```
 
 ---
@@ -193,3 +201,4 @@ Netlify is the fastest, completely free host for static websites with HTTPS and 
 
 ## 📄 License & Credits
 Handcrafted for **Ambica Ladies Tailor** (Kandivali West, Mumbai). All rights reserved.
+- Design category product photos in `images/designs/` are bespoke AI-generated studio product images optimized locally (~800px wide, < 150 KB each) with zero external hotlinks.

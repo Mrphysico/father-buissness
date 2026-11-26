@@ -468,9 +468,9 @@
               Photos are automatically resized and compressed to Web-friendly format so they load fast and save smoothly.
             </p>
             <div class="image-preview-box">
-              <img id="designPreviewImg" src="images/placeholders/normal-blouse.svg" alt="Preview">
+              <img id="designPreviewImg" src="images/designs/normal-blouse.jpg" alt="Preview" onerror="this.onerror=null;this.src=getCategoryFallbackImage(document.getElementById('designCategory').value);">
             </div>
-            <input type="hidden" id="designImageSrc" value="images/placeholders/normal-blouse.svg">
+            <input type="hidden" id="designImageSrc" value="images/designs/normal-blouse.jpg">
           </div>
         </div>
 
@@ -598,7 +598,7 @@
         adminDesignsTableBody.innerHTML = currentDesigns.map((d, index) => `
           <tr>
             <td>
-              <img src="${d.image}" alt="${d.title}" class="admin-thumb">
+              <img src="${d.image}" alt="${d.alt || d.title}" class="admin-thumb" onerror="this.onerror=null;this.src='${getCategoryFallbackImage(d.category)}';">
             </td>
             <td>
               <strong>${d.title}</strong><br>
@@ -689,17 +689,17 @@
         modalHeading.textContent = "Add New Design";
         editDesignId.value = "";
         designForm.reset();
-        const defaultPlaceholder = `images/placeholders/${designCategory.value || "normal-blouse"}.svg`;
-        designPreviewImg.src = defaultPlaceholder;
-        designImageSrc.value = defaultPlaceholder;
+        const defaultImg = getCategoryDefaultImage(designCategory.value || "normal-blouse");
+        designPreviewImg.src = defaultImg;
+        designImageSrc.value = defaultImg;
         designModal.classList.add("open");
       }
 
       designCategory.addEventListener("change", () => {
-        if (!editDesignId.value && designImageSrc.value.startsWith("images/placeholders/")) {
-          const matchedPlaceholder = `images/placeholders/${designCategory.value}.svg`;
-          designPreviewImg.src = matchedPlaceholder;
-          designImageSrc.value = matchedPlaceholder;
+        if (!editDesignId.value && (designImageSrc.value.startsWith("images/designs/") || designImageSrc.value.startsWith("images/placeholders/"))) {
+          const matchedImg = getCategoryDefaultImage(designCategory.value);
+          designPreviewImg.src = matchedImg;
+          designImageSrc.value = matchedImg;
         }
       });
 
@@ -732,12 +732,17 @@
         e.preventDefault();
 
         const id = editDesignId.value || `des-${Date.now()}`;
+        const existingItem = editDesignId.value ? currentDesigns.find(d => d.id === id) : null;
+        const titleEnVal = designTitleEn.value.trim();
+        const titleGuVal = designTitleGu.value.trim() || titleEnVal;
         const newDesign = {
           id: id,
-          title: designTitleEn.value.trim(),
-          titleGu: designTitleGu.value.trim() || designTitleEn.value.trim(),
+          title: titleEnVal,
+          titleGu: titleGuVal,
           category: designCategory.value,
           image: designImageSrc.value,
+          alt: (existingItem && existingItem.title === titleEnVal && existingItem.alt) ? existingItem.alt : titleEnVal,
+          altGu: (existingItem && existingItem.titleGu === titleGuVal && existingItem.altGu) ? existingItem.altGu : titleGuVal,
           description: designDescEn.value.trim(),
           descriptionGu: designDescGu.value.trim() || designDescEn.value.trim()
         };
@@ -786,12 +791,14 @@
           try {
             const data = JSON.parse(event.target.result);
             if (data.designs && Array.isArray(data.designs)) {
-              currentDesigns = data.designs.map((d, i) => ({
+              currentDesigns = data.designs.map((d, i) => sanitizeDesign({
                 id: d.id || `des-${Date.now()}-${i}`,
                 title: d.title || "",
                 titleGu: d.titleGu || d.title || "",
                 category: d.category || "normal-blouse",
-                image: d.image || "images/placeholders/normal-blouse.svg",
+                image: d.image || getCategoryDefaultImage(d.category || "normal-blouse"),
+                alt: d.alt || d.title || "",
+                altGu: d.altGu || d.titleGu || d.title || "",
                 description: d.description || "",
                 descriptionGu: d.descriptionGu || d.description || ""
               }));

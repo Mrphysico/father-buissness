@@ -1115,6 +1115,15 @@ main {
   overflow: hidden;
 }
 
+@media (max-width: 767px) {
+  .lightbox-media {
+    aspect-ratio: 4 / 3;
+    max-height: 46vh;
+    flex: none;
+    width: 100%;
+  }
+}
+
 .lightbox-img {
   width: 100%;
   height: 100%;
